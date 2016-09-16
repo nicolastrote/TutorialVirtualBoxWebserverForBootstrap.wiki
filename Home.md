@@ -24,21 +24,21 @@ Debian iso should be removed from the settings. Make a verification of that.
 The first step is to reach your VM from your terminal (term, putty,...).  
 Connect your self directly on the VM, and find it's IP with:  
 
-`$ su`
-`# ifconfig`
+`$ su`  
+`# ifconfig`  
 
 You should read its IP adress. Now you have its IP adress, you can reach it from the terminal on the host with the command:
-`$ ssh -p 22 user@127.0.0.1`
+`$ ssh -p 22 user@127.0.0.1`  
 
 # NGINX configuration
 
 At this step, every command can be made with the terminal on the host pc.  
 We will install NGINX for jessie with dotdeb repository:  
 
-`$ sudo nano /etc/apt/sources.list`  
+`$ sudo nano /etc/apt/sources.list`    
 add those lines:
-`deb http://packages.dotdeb.org jessie all`  
-`deb-src http://packages.dotdeb.org jessie all`  
+`deb http://packages.dotdeb.org jessie all`    
+`deb-src http://packages.dotdeb.org jessie all`    
 
 `$ wget http://www.dotdeb.org/dotdeb.gpg`  
 `$ cat dotdeb.gpg | sudo apt-key add -`  
@@ -48,16 +48,16 @@ add those lines:
 
 `$ service nginx start`  
 
-Should see the nginx start page on `http://192.168.0.125`.
+Should see the nginx start page on `http://192.168.0.125`.  
 
 # Php5-fpm _(only for PHP CMS like Wordpress)_
 
 $ sudo apt-get install php5-fpm
  
-installation des modules php5 (cas wordpress)
-$ sudo apt-get install php5-mysql php-apc php5-curl php5-gd php5-intl php-pear
-php5-imagick php5-imap php5-mcrypt php5-memcache php5-sqlite
-php5-xmlrpc php5-xsl php5-xcache
+# Php5 modules (cas wordpress)
+
+`$ sudo apt-get install php5-mysql php5-curl php5-gd php5-intl php-pear php5-imagick php5-imap php5-mcrypt php5-memcache php5-sqlite php5-xmlrpc php5-xsl php5-xcache`  
+`$ sudo apt-get install php-apc`  
 
 Editons le fichier de configuration par défaut de nginx mais avant n'oubliez pas de faire une copie:
 cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.bak
