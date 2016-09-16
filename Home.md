@@ -192,10 +192,10 @@ We can now editing the first page:
 `
 If you need a nice responsive theme:
 
-`sudo rm sudo rm -R /var/www/ytria/`  
-`sudo wget https://github.com/BlackrockDigital/startbootstrap-modern-business/archive/gh-pages.zip`  
-`sudo unzip gh-pages.zip`  
-`sudo mv startbootstrap-modern-business-gh-pages ytria`  
+`$ sudo rm sudo rm -R /var/www/ytria/`  
+`$ sudo wget https://github.com/BlackrockDigital/startbootstrap-modern-business/archive/gh-pages.zip`  
+`$ sudo unzip gh-pages.zip`  
+`$ sudo mv startbootstrap-modern-business-gh-pages ytria`  
 
 et voilà ;-)
 
