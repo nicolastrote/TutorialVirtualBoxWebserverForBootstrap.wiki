@@ -148,8 +148,8 @@ And make your architecture :
 `$ sudo touch index.html css/style.css`  
 
 We can now editing the first page:
-`$ sudo nano index.html`
-
+`$ sudo nano index.html`  
+  
 `
 <!DOCTYPE html>
 
