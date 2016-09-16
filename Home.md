@@ -150,7 +150,8 @@ And make your architecture :
 We can now editing the first page:
 `$ sudo nano index.html`
 
-`<!DOCTYPE html>
+`
+<!DOCTYPE html>
 
 <html>
 
