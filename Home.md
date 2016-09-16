@@ -2,56 +2,55 @@ Welcome to the TutorialVirtualBoxWebserverForBootstrap wiki!
 
 # Virtualbox installation
 
-Go on https://www.virtualbox.org/wiki/Downloads and choose the good one for your PC.
-Just install it and follow instructions
+Go on https://www.virtualbox.org/wiki/Downloads and choose the good one for your PC. 
+Just install it and follow instructions  
 
 # Debian installation
 
-Download this Debian image for 64bits (change it if your architecture is not 64 bits): 
-http://cdimage.debian.org/cdimage/unofficial/non-free/cd-including-firmware/8.5.0-live+nonfree/amd64/iso-hybrid/debian-live-8.5.0-amd64-standard+nonfree.iso
+Download this Debian image for 64bits (change it if your architecture is not 64 bits):   
+`http://cdimage.debian.org/cdimage/unofficial/non-free/cd-including-firmware/8.5.0-live+nonfree/amd64/iso-hybrid/debian-live-8.5.0-amd64-standard+nonfree.iso`
 
-In VirtualBox create a VM for a 64bit Linux machine, and follow instructions.
-When the VM is ready, in VM's parameters, choose to mount the Debian iso.
-In network parameters choose the bridge communication for reaching the network.
-Now, you're ready for launching the VM. VM should run the Debian live iso.
-Choose installation and follow instruction for installing Debian on your Debian.
+In VirtualBox create a VM for a 64bit Linux machine, and follow instructions.  
+When the VM is ready, in VM's parameters, choose to mount the Debian iso.  
+In network parameters choose the bridge communication for reaching the network.  
+Now, you're ready for launching the VM. VM should run the Debian live iso.  
+Choose installation and follow instruction for installing Debian on your Debian.  
 
 # First launch of Debian
 
-At the end of Debian installation, your VM restart on its own virtual disk.
-Debian iso should be removed from the settings. Make a verification of that.
+At the end of Debian installation, your VM restart on its own virtual disk.  
+Debian iso should be removed from the settings. Make a verification of that.  
 
-The first step is to reach your VM from your terminal (term, putty,...).
-Connect your self directly on the VM, and find it's IP with:
+The first step is to reach your VM from your terminal (term, putty,...).  
+Connect your self directly on the VM, and find it's IP with:  
 
-$ su
-# ifconfig
+`$ su`
+`# ifconfig`
 
 You should read its IP adress. Now you have its IP adress, you can reach it from the terminal on the host with the command:
-$ ssh -p 22 user@127.0.0.1
+`$ ssh -p 22 user@127.0.0.1`
 
 # NGINX configuration
 
-At this step, every command can be made with the terminal on ths host pc:
-We will install NGINX for jessie with dotdeb repository:
+At this step, every command can be made with the terminal on the host pc.  
+We will install NGINX for jessie with dotdeb repository:  
 
-`$ sudo nano /etc/apt/sources.list`
-add those lines
-`deb http://packages.dotdeb.org jessie all`
-`deb-src http://packages.dotdeb.org jessie all`
+`$ sudo nano /etc/apt/sources.list`  
+add those lines:
+`deb http://packages.dotdeb.org jessie all`  
+`deb-src http://packages.dotdeb.org jessie all`  
 
+`$ wget http://www.dotdeb.org/dotdeb.gpg`  
+`$ cat dotdeb.gpg | sudo apt-key add -`  
 
-$ wget http://www.dotdeb.org/dotdeb.gpg
-$ cat dotdeb.gpg | sudo apt-key add -
+`$ apt-get update`  
+`$ apt-get install nginx`  
 
-$ apt-get update
-$ apt-get install nginx
+`$ service nginx start`  
 
-$ service nginx start
+Should see the nginx start page on `http://192.168.0.125`.
 
-voir si nginx marche : http://192.168.0.125
-
-Installation du php5-fpm
+# Php5-fpm _(only for PHP CMS like Wordpress)_
 
 $ sudo apt-get install php5-fpm
  
