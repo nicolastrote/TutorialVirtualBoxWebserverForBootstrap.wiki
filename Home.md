@@ -9,7 +9,7 @@ Just install it and follow instructions
 
 Download this Debian image for 64bits (change it if your architecture is not 64 bits):   
 `http://cdimage.debian.org/cdimage/unofficial/non-free/cd-including-firmware/8.5.0-live+nonfree/amd64/iso-hybrid/debian-live-8.5.0-amd64-standard+nonfree.iso`
-
+  
 In VirtualBox create a VM for a 64bit Linux machine, and follow instructions.  
 When the VM is ready, in VM's parameters, choose to mount the Debian iso.  
 In network parameters choose the bridge communication for reaching the network.  
@@ -36,7 +36,7 @@ At this step, every command can be made with the terminal on the host pc.
 We will install NGINX for jessie with dotdeb repository:  
 
 `$ sudo nano /etc/apt/sources.list`    
-add those lines:
+add those lines:  
 `deb http://packages.dotdeb.org jessie all`    
 `deb-src http://packages.dotdeb.org jessie all`    
 
@@ -45,7 +45,6 @@ add those lines:
 
 `$ apt-get update`  
 `$ apt-get install nginx`  
-
 `$ service nginx start`  
 
 Should see the nginx start page on `http://192.168.0.125`.  
@@ -62,8 +61,8 @@ Should see the nginx start page on `http://192.168.0.125`.
 We have now to edit NGINX configuration file, but before make a backup copy of it:
 `cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.bak`  
 
-Edition:
-`$ sudo nano /etc/nginx/sites-available/default`  
+Edit:
+`$ sudo nano /etc/nginx/sites-available/default`   
 
 and make it like:  
 `server {
@@ -117,52 +116,41 @@ and make it like:
                 deny all;
         }
 }
-`
+`  
 
-Créons un fichier test pour voir si tout fonctionne bien:
-mkdir /var/www/ytria
-nano /var/www/ytria/info.php
+Make a test php page:
+`$ mkdir /var/www/ytria`  
+`$ nano /var/www/ytria/info.php`  
 
-Demandons d'afficher les informations PHP:
-<?php phpinfo(); ?>
+Eidt:  
+<?php phpinfo(); ?>  
 
-Rédémarrez xginx:
-sudo service nginx restart
-et aller sur
-http://192.168.0.125/info.php
+Verification on:  
+`http://192.168.0.125/info.php
 
+# Bootstrap installation
 
-Installation Bootstrap
+You should create a folder for your project under /var/www/, mine is _ytria_:  
+`$ sudo mkdir /var/www/ytria`  
+`$ cd /var/www/ytria`  
+`$ sudo wget https://github.com/twbs/bootstrap/releases/download/v3.0.0/bootstrap-3.0.0-dist.zip`  
+`$ sudo unzip bootstrap-3.0.0-dist.zip`  
+`$ sudo rm bootstrap-3.0.0-dist.zip`  
+`$ sudo mv dist bootstrap`  
 
-$ cd /var/www/ytria
+You can add Font Awesome :
 
-$ sudo wget https://github.com/twbs/bootstrap/releases/download/v3.0.0/bootstrap-3.0.0-dist.zip
+`$ sudo git clone git://github.com/FortAwesome/Font-Awesome.git`  
 
-$ sudo unzip bootstrap-3.0.0-dist.zip
+And make your architecture :  
 
-$ sudo rm bootstrap-3.0.0-dist.zip
+`$ sudo mkdir css img js`  
+`$ sudo touch index.html css/style.css`  
 
-$ sudo rm -rf bootstrap // seulement si il existait avant !
+We can now editing the first page:
+`$ sudo nano index.html`
 
-$ sudo mv dist bootstrap // on renomme
-
-Note: Contrairement à la plupart des tutos que l'on peut trouver sur le net, je préfère conserver le répertoire bootstrap intact et utiliser d'autres répertoires pour stocker mes configurations spécifiques. Ainsi, la mise à jour de Bootstrap n'aura aucun impact sur mon site.
-
-En plus de Bootstrap, j'ajoute également la dernière version du projet Font Awesome qui met à notre disposition un nombre important et varié d'icônes jusqu'à une résolution de 280 pixels.
-
-$ sudo git clone git://github.com/FortAwesome/Font-Awesome.git
-
-Les données spécifiques à notre site seront stockées dans l'arborescence suivante (à adapter à vos besoins)
-
-$ sudo mkdir css img js
-
-$ sudo touch index.html css/style.css
-
-On peut ensuite commencer à éditer la premier page :
-
-$ sudo nano index.html
-
-<!DOCTYPE html>
+`<!DOCTYPE html>
 
 <html>
 
@@ -201,17 +189,13 @@ $ sudo nano index.html
    </footer>
 
 </html>
+`
+If you need a nice responsive theme:
 
-Les droits d’acces pour NGINX :  qpas eu besoin de ca?????
-
-$ sudo chown www-data:www-data -R  bootstrap_html/
-
-pour un beau theme
-
-sudo rm sudo rm -R /var/www/ytria/
-sudo wget https://github.com/BlackrockDigital/startbootstrap-modern-business/archive/gh-pages.zip
-sudo unzip gh-pages.zip
-sudo mv startbootstrap-modern-business-gh-pages ytria
+`sudo rm sudo rm -R /var/www/ytria/`  
+`sudo wget https://github.com/BlackrockDigital/startbootstrap-modern-business/archive/gh-pages.zip`  
+`sudo unzip gh-pages.zip`  
+`sudo mv startbootstrap-modern-business-gh-pages ytria`  
 
 et voilà ;-)
 
